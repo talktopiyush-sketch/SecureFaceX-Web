@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Face Login</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+
+<div class="auth-container">
+
+    <div class="auth-card">
+
+        <h2>📸 Face Login</h2>
+        <p class="sub">Secure authentication using AI</p>
+
+        <form method="POST">
+
+            <input type="text" name="username" placeholder="Enter Username" required>
+
+            <div class="camera-box">
+                <video id="video" autoplay></video>
+            </div>
+
+            <input type="hidden" name="image" id="image">
+
+            <button type="button" onclick="capture()" class="btn">
+                Scan Face & Login
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+<script>
+const video = document.getElementById("video");
+
+navigator.mediaDevices.getUserMedia({ video: true })
+.then(stream => video.srcObject = stream);
+
+function capture(){
+    const canvas = document.createElement("canvas");
+    canvas.width = video.videoWidth;
+    canvas.height = video.videoHeight;
+    canvas.getContext("2d").drawImage(video, 0, 0);
+
+    document.getElementById("image").value = canvas.toDataURL("image/jpeg");
+    document.forms[0].submit();
+}
+</script>
+
+</body>
+</html>

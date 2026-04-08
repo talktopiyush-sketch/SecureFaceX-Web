@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>User Profile</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="profile-container">
+
+    <div class="profile-card">
+
+        <h2>👤 User Profile</h2>
+
+        <h1>{{ name }}</h1>
+
+        <p>🔒 Password: Hidden</p>
+        <p>📷 Face Registered</p>
+        <p>🟢 Status: Active</p>
+
+        <!-- CONTACT FORM -->
+        {% if not phone and not email %}
+<form method="POST" action="/update_profile/{{ name }}">
+    <input type="text" name="phone" placeholder="📞 Enter Phone" required>
+    <input type="email" name="email" placeholder="📧 Enter Email" required>
+    <button class="btn">Save Details</button>
+</form>
+{% else %}
+<p>📞 {{ phone }}</p>
+<p>📧 {{ email }}</p>
+{% endif %}
+
+        <hr>
+
+        <!-- DOCUMENT UPLOAD -->
+        <h3>📂 Upload Documents</h3>
+
+        <form method="POST" action="/upload/{{ name }}" enctype="multipart/form-data">
+            <select name="doc_type">
+                <option>Aadhar Card</option>
+                <option>Passport</option>
+                <option>Driver's License</option>
+                <option>ID Card</option>
+                <option>Health Records</option>
+                <option>Certificates</option>
+                <option>Email Docs</option>
+                <option>More</option>
+            </select>
+
+            <input type="file" name="file" required>
+
+            <button class="btn">Upload</button>
+        </form>
+
+        <hr>
+
+        <!-- DOCUMENT LIST -->
+        <h3>📄 Documents</h3>
+
+{% for file in docs %}
+<div class="doc-row">
+    <span>{{ file }}</span>
+
+    <a href="/view/{{ file }}" target="_blank" class="btn-small">View</a>
+
+    <a href="/delete_file/{{ file }}/{{ name }}" class="btn-small delete">
+        Delete
+    </a>
+</div>
+{% endfor %}
+
+        <p class="footer">SecureFaceX • Face Recognition Database System</p>
+
+    </div>
+
+</div>
+
+</body>
+</html>

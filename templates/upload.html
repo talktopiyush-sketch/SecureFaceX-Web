@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="header">
+    <h1>Upload</h1>
+</div>
+
+<div class="container">
+
+<form action="/upload" method="POST" enctype="multipart/form-data">
+<input type="file" name="file" required><br>
+
+<div class="scan-box">
+    <video id="video" autoplay width="300"></video>
+    <div class="scan-line"></div>
+</div>
+
+<input type="hidden" name="image" id="image">
+
+<br>
+<button type="submit" onclick="capture()">Upload</button>
+</form>
+
+</div>
+
+<script>
+const video = document.getElementById("video");
+
+navigator.mediaDevices.getUserMedia({ video: true })
+.then(stream => video.srcObject = stream);
+
+function capture() {
+    const canvas = document.createElement("canvas");
+    canvas.width = video.videoWidth;
+    canvas.height = video.videoHeight;
+
+    canvas.getContext("2d").drawImage(video, 0, 0);
+
+    document.getElementById("image").value =
+        canvas.toDataURL("image/jpeg");
+
+    video.srcObject.getTracks().forEach(t => t.stop());
+}
+</script>
+
+</body>
+</html>

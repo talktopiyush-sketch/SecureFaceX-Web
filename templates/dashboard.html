@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="dashboard">
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+        <h2>🔥 SecureFaceX</h2>
+        <a href="#">Dashboard</a>
+        <a href="#">Users</a>
+        <a href="#">Analytics</a>
+        <a href="#">Settings</a>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <div class="main">
+
+        <h1>Dashboard</h1>
+
+        <!-- CARDS -->
+        <div class="cards">
+            <div class="card">
+                <h3>{{ total }}</h3>
+                <p>Total Users</p>
+            </div>
+
+            <div class="card">
+                <h3>{{ active }}</h3>
+                <p>Active Users</p>
+            </div>
+
+            <div class="card">
+                <h3>{{ inactive }}</h3>
+                <p>Inactive Users</p>
+            </div>
+
+            <div class="card">
+                <h3>00</h3>
+                <p>Pending</p>
+            </div>
+        </div>
+
+        <!-- USERS LIST -->
+        <h2 style="margin-top:30px;">Users</h2>
+
+        {% for user in users %}
+        <div class="user-row">
+            <div>
+                <b>{{ user.name }}</b><br>
+                {% if user.status == "Active" %}
+                    ✔ Active
+                {% else %}
+                    ❌ Inactive
+                {% endif %}
+            </div>
+
+            <div>
+                <a href="/profile/{{ user.name }}" class="btn-small">View</a>
+                <a href="/delete/{{ user.name }}" class="btn-small danger">Delete</a>
+            </div>
+        </div>
+        {% endfor %}
+
+    </div>
+
+</div>
+
+</body>
+</html>
