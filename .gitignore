@@ -1,0 +1,13 @@
+# Databases
+*.db
+
+# Uploads & user data
+uploads/
+data/
+
+# Face images (optional but recommended)
+static/faces/
+
+# Python cache
+__pycache__/
+*.pyc
